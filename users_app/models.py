@@ -1,6 +1,11 @@
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin, BaseUserManager
 from django.db import models
 
+class AdminManager(BaseUserManager):
+    def get_queryset(self):
+        return super().get_queryset().filter(
+            models.Q(is_staff=True) | models.Q(is_superuser=True)
+        )
 
 class CustomUserManager(BaseUserManager):
     def create_user(self, email, password=None, **extra_fields):
@@ -35,9 +40,12 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
     date_joined = models.DateTimeField(auto_now_add=True)
-
+    last_login = models.DateTimeField(null=True, blank=True)
+    
     objects = CustomUserManager()
-
+    admins = AdminManager()
+    
+    
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
 
