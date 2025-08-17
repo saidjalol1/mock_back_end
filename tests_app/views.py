@@ -1,6 +1,6 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from rest_framework import viewsets, permissions, status
+from rest_framework import viewsets, permissions, status,generics
 
 from .models import Test
 from .serializers import TestSerializer
@@ -26,3 +26,23 @@ class CreateTestView(APIView):
             test = serializer.save()
             return Response(TestSerializer(test).data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+class TestDetailView(generics.RetrieveAPIView):
+    queryset = Test.objects.all()
+    serializer_class = TestSerializer
+    lookup_field = "pk"
+    
+
+class TestUpdateView(generics.UpdateAPIView):
+    queryset = Test.objects.all()
+    serializer_class = TestSerializer
+    permission_classes = [IsSuperuserOrAdmin]
+    lookup_field = "pk"
+
+
+class TestDeleteView(generics.DestroyAPIView):
+    queryset = Test.objects.all()
+    serializer_class = TestSerializer
+    permission_classes = [IsSuperuserOrAdmin]
+    lookup_field = "pk"

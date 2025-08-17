@@ -54,16 +54,11 @@ class UserDeleteView(generics.DestroyAPIView):
     lookup_field = "pk"
 
 
-class UserViewSet(viewsets.ReadOnlyModelViewSet):  
-    queryset = User.admins.all()
+class UserViewSet(viewsets.ModelViewSet):
+    queryset = User.objects.all().order_by("date_joined")
     serializer_class = UserSerializer
-    # permission_classes = [IsSuperuserOrAdmin]
-    
-    # def list(self, request, *args, **kwargs):
-    #     response = super().list(request, *args, **kwargs)
-    #     response["Access-Control-Allow-Origin"] = "http://localhost:3000"
-    #     response["Access-Control-Allow-Credentials"] = "true"
-    #     return response
+    permission_classes = [IsSuperuserOrAdmin]
+
     
     
 class CurrentUserView(generics.RetrieveAPIView):
@@ -77,3 +72,4 @@ class CurrentUserView(generics.RetrieveAPIView):
             "is_staff":user.is_staff,
             "is_superuser":user.is_superuser,
         })
+        

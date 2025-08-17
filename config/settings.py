@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     
     "users_app",
     "tests_app",
+    "candidates_app"
 ]
 
 MIDDLEWARE = [
