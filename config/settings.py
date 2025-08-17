@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt.token_blacklist',
     
     "users_app",
+    "tests_app",
 ]
 
 MIDDLEWARE = [
