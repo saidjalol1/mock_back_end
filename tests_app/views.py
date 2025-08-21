@@ -3,7 +3,7 @@ from rest_framework.response import Response
 from rest_framework import viewsets, permissions, status,generics
 
 from .models import Test, Reading, Listening, Writing, ReadingPassage, ListenigParts, WritingTasks
-from .serializers import TestSerializer, ReadingPassageSerializer
+from .serializers import TestSerializer, ReadingPassageSerializer, ReadingSerializer
 
 class IsSuperuserOrAdmin(permissions.BasePermission):
     def has_permission(self, request, view):
@@ -68,3 +68,12 @@ class CreateReadingPassage(APIView):
             passage = serializer.save()
             return Response(ReadingPassageSerializer(passage).data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+
+class CreateReadingPassageUpdate(generics.UpdateAPIView):
+    queryset = ReadingPassage.objects.all()
+    serializer_class = ReadingPassageSerializer
+    permission_classes = [IsSuperuserOrAdmin]
+    lookup_field = "pk"
+    
+        

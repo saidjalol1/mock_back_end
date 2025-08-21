@@ -65,3 +65,12 @@ class CanDeleteView(generics.DestroyAPIView):
             instance.test.save()
             
         instance.delete()
+        
+
+class CandidateDetailView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+    
+    def get(self, request):
+        candidate = Candidate.objects.get(id = request.user.id)
+        if candidate:
+            return Response(CandidateSerializer(candidate).data, status=status.HTTP_200_OK)
