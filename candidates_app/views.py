@@ -39,6 +39,10 @@ class AssignTestView(APIView):
             candidate.test = test
             candidate.status = "registered"
             candidate.save()
+            if test.status != "completed":
+                test.registered_seats += 1
+                test.save()
+                
             return Response(CandidateSerializer(candidate).data, status=status.HTTP_200_OK)
         except Candidate.DoesNotExist:
             return Response({"error": "Candidate not found"}, status=status.HTTP_404_NOT_FOUND)
@@ -51,3 +55,13 @@ class CanDeleteView(generics.DestroyAPIView):
     serializer_class = CandidateSerializer
     permission_classes = [IsSuperuserOrAdmin]
     lookup_field = "pk"
+    
+    def perform_destroy(self, instance):
+        if instance.test:
+            if instance.test.status != "completed":
+                instance.test.registered_seats += 1
+                instance.test.save()
+            instance.test.registered_seats -= 1
+            instance.test.save()
+            
+        instance.delete()

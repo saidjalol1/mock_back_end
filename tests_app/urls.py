@@ -1,5 +1,14 @@
 from django.urls import path
-from .views import TestViewSet, CreateTestView, TestDetailView, TestDeleteView,TestUpdateView
+from .views import (
+    CreateTestView, 
+    TestViewSet, 
+    TestDetailView, 
+    TestDeleteView,
+    TestUpdateView,
+    
+    CreateReadingPassage
+    
+    )
 
 urlpatterns = [
     path('all', TestViewSet.as_view({"get":"list"}), name='test_view'),
@@ -7,4 +16,6 @@ urlpatterns = [
     path("<int:pk>/", TestDetailView.as_view(), name="test-detail"),
     path("delete/<int:pk>", TestDeleteView.as_view(), name="test-delete"),
     path("update/<int:pk>", TestUpdateView.as_view(), name="test-update"), 
+    
+    path("create/reading/passage", CreateReadingPassage.as_view(), name="reading-passage-create")
 ]

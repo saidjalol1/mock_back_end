@@ -9,6 +9,9 @@ User = get_user_model()
 
 class IsSuperuserOrAdmin(permissions.BasePermission):
     def has_permission(self, request, view):
+        print(request.user.email)
+        print(request.user.is_superuser)
+        print(request.user.is_staff)
         return bool(request.user and (request.user.is_superuser or request.user.is_staff))
 
 class IsSuperuser(permissions.BasePermission):
@@ -17,6 +20,12 @@ class IsSuperuser(permissions.BasePermission):
 
 class EmailTokenObtainPairView(TokenObtainPairView):
     serializer_class = EmailTokenObtainPairSerializer
+
+
+class UserViewSet(viewsets.ModelViewSet):
+    queryset = User.objects.all().order_by("date_joined")
+    serializer_class = UserSerializer
+    permission_classes = [IsSuperuserOrAdmin]
 
 
 class RegisterView(generics.CreateAPIView):
@@ -54,13 +63,6 @@ class UserDeleteView(generics.DestroyAPIView):
     lookup_field = "pk"
 
 
-class UserViewSet(viewsets.ModelViewSet):
-    queryset = User.objects.all().order_by("date_joined")
-    serializer_class = UserSerializer
-    permission_classes = [IsSuperuserOrAdmin]
-
-    
-    
 class CurrentUserView(generics.RetrieveAPIView):
     permission_classes = [permissions.IsAuthenticated]
 

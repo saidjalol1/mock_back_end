@@ -11,7 +11,7 @@ urlpatterns = [
     path('auth/refresh', TokenRefreshView.as_view(), name='token_refresh'),
     path('auth/verify', TokenVerifyView.as_view(), name='token_verify'),
     path('auth/register', RegisterView.as_view(), name='register'),
-    path('auth/users', UserViewSet.as_view({'get': 'list'}), name='get_users'),
+    path('auth/get-objects', UserViewSet.as_view({'get': 'list'}), name='get_users'),
     
     
     path('auth/current-user', CurrentUserView.as_view(), name='get_user'),

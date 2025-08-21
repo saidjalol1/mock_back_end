@@ -99,7 +99,7 @@ REST_FRAMEWORK = {
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ),
     'DEFAULT_PERMISSION_CLASSES': (
-        'rest_framework.permissions.AllowAny',  # default; tighten per-view
+        'rest_framework.permissions.AllowAny',
     ),
 }
 
@@ -164,6 +164,8 @@ AUTH_USER_MODEL = "users_app.CustomUser"
 
 STATIC_URL = "static/"
 
+MEDIA_ROOT = "media"
+MEDIA_URL = "/media/"
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 

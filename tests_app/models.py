@@ -36,8 +36,30 @@ class Reading(models.Model):
     test = models.OneToOneField(Test,on_delete=models.CASCADE,related_name="reading")
     answer_sheet = models.TextField()
     
+class Listening(models.Model):
+    test = models.OneToOneField(Test,on_delete=models.CASCADE,related_name="listening")
+    answer_sheet = models.TextField()
+    
+class Writing(models.Model):
+    test = models.OneToOneField(Test,on_delete=models.CASCADE,related_name="writing")
+    
     
 class ReadingPassage(models.Model):
     reading_test = models.ForeignKey(Reading, on_delete=models.CASCADE, related_name="passages", null=True)
+    passage_number = models.IntegerField(default=1)
     passage = models.TextField(null=True, blank=True)
     questions = models.TextField(null=True, blank=True)
+    
+
+class ListenigParts(models.Model):
+    listening_test = models.ForeignKey(Listening, on_delete=models.CASCADE, related_name="parts", null=True)
+    part_number = models.IntegerField(default=1)
+    audio = models.TextField(null=True, blank=True)
+    questions = models.TextField(null=True, blank=True)
+    
+
+class WritingTasks(models.Model):
+    writing_test = models.ForeignKey(Writing, on_delete=models.CASCADE, related_name="tasks", null=True)
+    task_number = models.IntegerField(default=1)
+    task = models.TextField(null=True, blank=True)
+    task_image = models.ImageField()

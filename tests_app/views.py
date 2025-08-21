@@ -2,8 +2,8 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import viewsets, permissions, status,generics
 
-from .models import Test
-from .serializers import TestSerializer
+from .models import Test, Reading, Listening, Writing, ReadingPassage, ListenigParts, WritingTasks
+from .serializers import TestSerializer, ReadingPassageSerializer
 
 class IsSuperuserOrAdmin(permissions.BasePermission):
     def has_permission(self, request, view):
@@ -18,12 +18,23 @@ class TestViewSet(viewsets.ModelViewSet):
 
 
 class CreateTestView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [IsSuperuserOrAdmin]
 
     def post(self, request, *args, **kwargs):
         serializer = TestSerializer(data=request.data)
         if serializer.is_valid():
             test = serializer.save()
+            
+            
+            reading = Reading.objects.create(test=test)
+            passages = [ReadingPassage.objects.create(passage_number = i,reading_test = reading) for i in range(1,4)]
+            
+            listening = Listening.objects.create(test=test)
+            parts_ = [ListenigParts.objects.create(listening_test=listening,part_number=i) for i in range(1,5)]
+            
+            writing = Writing.objects.create(test=test)
+            tasks = [WritingTasks.objects.create(writing_test = writing, task_number=i) for i in range(1,3)]
+            
             return Response(TestSerializer(test).data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
@@ -46,3 +57,14 @@ class TestDeleteView(generics.DestroyAPIView):
     serializer_class = TestSerializer
     permission_classes = [IsSuperuserOrAdmin]
     lookup_field = "pk"
+
+
+class CreateReadingPassage(APIView):
+    permission_classes = [IsSuperuserOrAdmin]
+    
+    def post(self, request, *args, **kwargs):
+        serializer = ReadingPassageSerializer(data=request.data)
+        if serializer.is_valid():
+            passage = serializer.save()
+            return Response(ReadingPassageSerializer(passage).data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
