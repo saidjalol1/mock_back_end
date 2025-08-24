@@ -3,7 +3,7 @@ from rest_framework.response import Response
 from rest_framework import viewsets, permissions, status,generics
 
 from .models import Test, Reading, Listening, Writing, ReadingPassage, ListenigParts, WritingTasks
-from .serializers import TestSerializer, ReadingPassageSerializer, ReadingSerializer
+from .serializers import TestSerializer, ReadingPassageSerializer, ReadingSerializer, ListeningSerializer, ListeningPartsSerializer, WritingTasksSerializer, WritingSerializer
 
 class IsSuperuserOrAdmin(permissions.BasePermission):
     def has_permission(self, request, view):
@@ -15,7 +15,6 @@ class TestViewSet(viewsets.ModelViewSet):
     serializer_class = TestSerializer
     permission_classes = [IsSuperuserOrAdmin]
     
-
 
 class CreateTestView(APIView):
     permission_classes = [IsSuperuserOrAdmin]
@@ -58,16 +57,6 @@ class TestDeleteView(generics.DestroyAPIView):
     permission_classes = [IsSuperuserOrAdmin]
     lookup_field = "pk"
 
-
-class CreateReadingPassage(APIView):
-    permission_classes = [IsSuperuserOrAdmin]
-    
-    def post(self, request, *args, **kwargs):
-        serializer = ReadingPassageSerializer(data=request.data)
-        if serializer.is_valid():
-            passage = serializer.save()
-            return Response(ReadingPassageSerializer(passage).data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
 
 class ReadingUpdateView(generics.UpdateAPIView):
@@ -76,12 +65,37 @@ class ReadingUpdateView(generics.UpdateAPIView):
     permission_classes = [IsSuperuserOrAdmin]
     lookup_field = "pk"
 
-    
 
-class CreateReadingPassageUpdate(generics.UpdateAPIView):
+class ReadingPassageUpdate(generics.UpdateAPIView):
     queryset = ReadingPassage.objects.all()
     serializer_class = ReadingPassageSerializer
     permission_classes = [IsSuperuserOrAdmin]
     lookup_field = "pk"
+
+
+class ListeningUpdateView(generics.UpdateAPIView):
+    queryset = Listening.objects.all()
+    serializer_class = ListeningSerializer
+    permission_classes = [IsSuperuserOrAdmin]
+    lookup_field = "pk"
     
-        
+
+class ListeningPartUpdate(generics.UpdateAPIView):
+    queryset = ListenigParts.objects.all()
+    serializer_class = ListeningPartsSerializer
+    permission_classes = [IsSuperuserOrAdmin]
+    lookup_field = "pk"
+    
+
+class WritingUpdateView(generics.UpdateAPIView):
+    queryset = Writing.objects.all()
+    serializer_class = WritingSerializer
+    permission_classes = [IsSuperuserOrAdmin]
+    lookup_field = "pk"
+    
+
+class WritingTaskUpdate(generics.UpdateAPIView):
+    queryset = WritingTasks.objects.all()
+    serializer_class = WritingTasksSerializer
+    permission_classes = [IsSuperuserOrAdmin]
+    lookup_field = "pk"
