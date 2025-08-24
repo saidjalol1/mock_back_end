@@ -6,8 +6,9 @@ from .views import (
     TestDeleteView,
     TestUpdateView,
     
+    ReadingUpdateView,
     CreateReadingPassage,
-    CreateReadingPassageUpdate
+    CreateReadingPassageUpdate,
     )
 
 urlpatterns = [
@@ -19,4 +20,5 @@ urlpatterns = [
     
     path("create/reading/passage", CreateReadingPassage.as_view(), name="reading-passage-create"),
     path("reading/passage-update/<int:pk>", CreateReadingPassageUpdate.as_view(), name="passage-update"),
+    path("reading/update-reading/<int:pk>/", ReadingUpdateView.as_view(), name="reading-update"), 
 ]

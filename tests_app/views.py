@@ -70,6 +70,14 @@ class CreateReadingPassage(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
 
+class ReadingUpdateView(generics.UpdateAPIView):
+    queryset = Reading.objects.all()
+    serializer_class = ReadingSerializer
+    permission_classes = [IsSuperuserOrAdmin]
+    lookup_field = "pk"
+
+    
+
 class CreateReadingPassageUpdate(generics.UpdateAPIView):
     queryset = ReadingPassage.objects.all()
     serializer_class = ReadingPassageSerializer

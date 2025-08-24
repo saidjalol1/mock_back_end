@@ -34,7 +34,7 @@ class Test(models.Model):
 
 class Reading(models.Model):
     test = models.OneToOneField(Test,on_delete=models.CASCADE,related_name="reading")
-    answer_sheet = models.TextField()
+    answer_sheet = models.TextField(default='{}')
     
 class Listening(models.Model):
     test = models.OneToOneField(Test,on_delete=models.CASCADE,related_name="listening")
