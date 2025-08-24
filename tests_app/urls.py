@@ -17,7 +17,9 @@ from .views import (
     
     # writing controllers
     WritingUpdateView,
-    WritingTaskUpdate
+    WritingTaskUpdate,
+    
+    EditorJSImageUploadView
     )
 
 urlpatterns = [
@@ -29,7 +31,7 @@ urlpatterns = [
     path("update/<int:pk>", TestUpdateView.as_view(), name="test-update"), 
     
     # Reading routes
-    path("reading/passage-update/<int:pk>", ReadingPassageUpdate.as_view(), name="passage-update"),
+    path("reading/passage-update/<int:pk>/", ReadingPassageUpdate.as_view(), name="passage-update"),
     path("reading/update-reading/<int:pk>/", ReadingUpdateView.as_view(), name="reading-update"), 
     
     # Listening routes
@@ -39,4 +41,6 @@ urlpatterns = [
     # writing routes
     path("writing/update-writing/<int:pk>/", WritingUpdateView.as_view(), name="writing-update"), 
     path("writing/task-update/<int:pk>/", WritingTaskUpdate.as_view(), name="task-update"),
+    
+    path('uploadFile/', EditorJSImageUploadView.as_view(), name='editorjs-upload'),
 ]

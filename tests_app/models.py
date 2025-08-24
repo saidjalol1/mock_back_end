@@ -62,4 +62,3 @@ class WritingTasks(models.Model):
     writing_test = models.ForeignKey(Writing, on_delete=models.CASCADE, related_name="tasks", null=True)
     task_number = models.IntegerField(default=1)
     task = models.TextField(null=True, blank=True)
-    task_image = models.ImageField()

@@ -1,6 +1,12 @@
+import os
+from rest_framework import status
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import viewsets, permissions, status,generics
+from rest_framework.parsers import MultiPartParser, FormParser
+
+from django.conf import settings
+from django.core.files.storage import default_storage
 
 from .models import Test, Reading, Listening, Writing, ReadingPassage, ListenigParts, WritingTasks
 from .serializers import TestSerializer, ReadingPassageSerializer, ReadingSerializer, ListeningSerializer, ListeningPartsSerializer, WritingTasksSerializer, WritingSerializer
@@ -99,3 +105,29 @@ class WritingTaskUpdate(generics.UpdateAPIView):
     serializer_class = WritingTasksSerializer
     permission_classes = [IsSuperuserOrAdmin]
     lookup_field = "pk"
+    
+
+
+class EditorJSImageUploadView(APIView):
+    parser_classes = (MultiPartParser, FormParser)
+
+    def post(self, request, *args, **kwargs):
+        if 'file' not in request.FILES:
+            return Response(
+                {"success": 0, "message": "No file uploaded"},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        uploaded_file = request.FILES['file']
+
+        # Save file to MEDIA_ROOT/editorjs/
+        save_path = os.path.join('editorjs', uploaded_file.name)
+        path = default_storage.save(save_path, uploaded_file)
+        file_url = request.build_absolute_uri(settings.MEDIA_URL + path)
+
+        return Response({
+            "success": 1,
+            "file": {
+                "url": file_url
+            }
+        })
