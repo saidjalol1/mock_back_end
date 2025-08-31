@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <body style="margin:0; padding:0; font-family:Arial, sans-serif; background:#f4f6f8;">
+    <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+      <tr>
+        <td align="center" style="padding:40px 15px;">
+          <table role="presentation" width="600" style="background:white; border-radius:12px; padding:30px; box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+            <tr>
+              <td style="text-align:center; padding-bottom:20px;">
+                <h1 style="margin:0; font-size:24px; color:#2c3e50;">📋 Test Assignment</h1>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-size:16px; color:#555; line-height:1.6;">
+                <p>Dear <b style="color:#2c3e50;">{{ candidate.full_name }}</b>,</p>
+                <p>You have been <b style="color:#27ae60;">successfully registered</b> for the following test:</p>
+
+                <div style="background:#f9fafb; padding:15px; border-radius:8px; margin:20px 0;">
+                  <p style="margin:5px 0;"><b>Test:</b> {{ test.name }}</p>
+                  <p style="margin:5px 0;"><b>Date:</b> {{ test.scheduled_time }}</p>
+                  <p style="margin:5px 0;"><b>Location:</b> {{ test.venue }}</p>
+                  <p style="margin:5px 0;"><b>Status:</b> {{ candidate.status }}</p>
+                </div>
+
+                <p>Please arrive at least <b>30 minutes</b> before the scheduled time.</p>
+                <p style="margin-top:20px;">Wishing you the very best of luck 🍀</p>
+                <p style="font-weight:bold; color:#2c3e50;">— The Wester Team</p>
+              </td>
+            </tr>
+            <tr>
+              <td style="text-align:center; padding-top:30px; font-size:12px; color:#999;">
+                <p>This is an automated email. Please do not reply.</p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

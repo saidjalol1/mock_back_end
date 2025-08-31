@@ -6,7 +6,9 @@ from .views import (
     CandidatesViewSet, 
     CanDeleteView,
     CandidateDetailView,
-    CandidateAnswerUpdateView
+    CandidateAnswerUpdateView,
+    MarkCandidateScoreView,
+    TestResultsView
 )
 
 
@@ -19,4 +21,7 @@ urlpatterns = [
     path("test/", CandidateDetailView.as_view(), name="can-detail"),
     path("test/", CandidateDetailView.as_view(), name="can-detail"),
     path("answer/", CandidateAnswerUpdateView.as_view(), name="answer"),
+    
+    path("<int:candidate_id>/mark-score",MarkCandidateScoreView.as_view(), name="mark-score" ),
+    path("answers/<int:id>/results", TestResultsView.as_view(), name="test_results")
 ]

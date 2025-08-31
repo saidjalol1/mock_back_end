@@ -6,7 +6,6 @@ from .views import (
     TestDetailView, 
     TestDeleteView,
     TestUpdateView,
-    
     # Reading controllers
     ReadingUpdateView,
     ReadingPassageUpdate,
@@ -43,4 +42,5 @@ urlpatterns = [
     path("writing/task-update/<int:pk>/", WritingTaskUpdate.as_view(), name="task-update"),
     
     path('uploadFile/', EditorJSImageUploadView.as_view(), name='editorjs-upload'),
+    
 ]

@@ -108,6 +108,9 @@ class WritingTaskUpdate(generics.UpdateAPIView):
     
 
 
+
+
+
 class EditorJSImageUploadView(APIView):
     parser_classes = (MultiPartParser, FormParser)
 

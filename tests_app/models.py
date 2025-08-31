@@ -23,9 +23,6 @@ class Test(models.Model):
     max_seats = models.PositiveIntegerField()
     registered_seats = models.PositiveIntegerField(default=0)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="on creation")
-
-    def __str__(self):
-        return f"{self.test_id} - {self.name}"
         
     @property
     def is_full(self):
