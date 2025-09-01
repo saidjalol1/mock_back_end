@@ -64,6 +64,7 @@ CORS_ALLOW_ALL_ORIGINS = False  # Set to False for more control
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "http://mock-app-sand.vercel.app"
 ]
 
 # Ensure credentials can be included

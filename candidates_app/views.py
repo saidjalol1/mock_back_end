@@ -5,7 +5,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from .models import Candidate, Test, CandidateAnswers
 from .serializers import CandidateSerializer, CandidateAnswerSerializer
-from .utils import convert_to_band_score_reading, listening_raw_to_band
+from .utils import convert_to_band_score_reading, listening_raw_to_band, calculate_section_score
 
 from django.core.mail import send_mail
 from django.template.loader import render_to_string
@@ -121,15 +121,15 @@ class CandidateAnswerUpdateView(generics.GenericAPIView):
         serializer.is_valid(raise_exception=True)
         serializer.save()
         
-        # if request.data.get("listening_answer"):
-        #     candidate.test_listening = True
-        #     candidate.save(update_fields=['test_listening'])
-        # if request.data.get("reading_answer"):
-        #     candidate.test_reading = True
-        #     candidate.save(update_fields=['test_reading'])
-        # if request.data.get("writing_task_1") or request.data.get("writing_task_2"):
-        #     candidate.test_writing = True
-        #     candidate.save(update_fields=['test_writing'])
+        if request.data.get("listening_answer"):
+            candidate.test_listening = True
+            candidate.save(update_fields=['test_listening'])
+        if request.data.get("reading_answer"):
+            candidate.test_reading = True
+            candidate.save(update_fields=['test_reading'])
+        if request.data.get("writing_task_1") or request.data.get("writing_task_2"):
+            candidate.test_writing = True
+            candidate.save(update_fields=['test_writing'])
             
         
         
@@ -141,6 +141,7 @@ class MarkCandidateScoreView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request, candidate_id):
+        candidate = {}
         try:
             candidate = Candidate.objects.get(pk=candidate_id)
         except Candidate.DoesNotExist:
@@ -164,39 +165,26 @@ class MarkCandidateScoreView(APIView):
             }, status=status.HTTP_200_OK)
 
     
-        reading_score = 0
-        if hasattr(test, "reading") and test.reading.answer_sheet:
-            correct_answers = json.loads(test.reading.answer_sheet)
-            candidate_answers = json.loads(answers.reading_answer or "{}")
-
-            for q, correct in correct_answers.items():
-                try:
-                    if candidate_answers.get(q, "").strip().lower() == str(correct).strip().lower():
-                        reading_score += 1
-                except:
-                    pass
-
+        # Reading
+        reading_score = calculate_section_score(
+            getattr(test, "reading", None).answer_sheet if hasattr(test, "reading") else None,
+            answers.reading_answer
+        )
         reading_band = convert_to_band_score_reading(reading_score)
 
-
-        listening_score = 0
-        if hasattr(test, "listening") and test.listening.answer_sheet:
-            correct_answers = json.loads(test.listening.answer_sheet)
-            candidate_answers = json.loads(answers.listening_answer or "{}")
-
-            for q, correct in correct_answers.items():
-                try:
-                    if candidate_answers.get(q, "").strip().lower() == str(correct).strip().lower():
-                        listening_score += 1
-                except:
-                    pass
-
+        # Listening
+        listening_score = calculate_section_score(
+            getattr(test, "listening", None).answer_sheet if hasattr(test, "listening") else None,
+            answers.listening_answer
+        )
         listening_band = listening_raw_to_band(listening_score)
-
+        
+        #writing
         writing_task_1_score = answers.writing_task_1_score or 0
         writing_task_2_score = answers.writing_task_2_score or 0
 
-        # Save scores
+
+        # Answer saving
         answers.reading_score = reading_band
         answers.listening_score = listening_band
         answers.writing_task_1_score = writing_task_1_score

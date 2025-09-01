@@ -1,7 +1,7 @@
 from google import genai
 from decouple import config
 from datetime import datetime
-
+import json
 
 def mark_task_2(task_, writing_):
     current_year = datetime.now().year
@@ -81,3 +81,36 @@ def listening_raw_to_band(raw_score: int) -> float:
         return 3.5
     
     
+def calculate_section_score(answer_sheet_json: str, candidate_json: str) -> int:
+    score = 0
+    if not answer_sheet_json:
+        return score
+
+    correct_answers = json.loads(answer_sheet_json)
+    candidate_answers = json.loads(candidate_json or "{}")
+
+    for q, correct in correct_answers.items():
+        try:
+            candidate_ = None
+            if q in candidate_answers:
+                candidate_ = candidate_answers[q]
+            else:
+                for group_q, group_ans in candidate_answers.items():
+                    if "-" in group_q:
+                        start, end = map(int, group_q.split("-"))
+                        if int(q) in range(start, end + 1):
+                            idx = int(q) - start
+                            if isinstance(group_ans, list) and idx < len(group_ans):
+                                candidate_ = group_ans[idx]
+                                
+            if candidate_ is not None:
+                correct_opts = [c.strip().lower() for c in str(correct).split(",")]
+                cand_value = str(candidate_).strip().lower()
+
+                if cand_value in correct_opts:
+                    score += 1
+
+        except Exception:
+            pass
+    print(score)
+    return score
