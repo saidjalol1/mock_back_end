@@ -1,4 +1,5 @@
 import os
+from mutagen import File as MutagenFile
 import json
 from rest_framework import serializers
 from .models import (
@@ -15,10 +16,21 @@ from .models import (
 
 class ListeningPartsSerializer(serializers.ModelSerializer):
     audio = serializers.FileField(required=False, allow_null=True)
+    audio_length = serializers.SerializerMethodField(required=False, allow_null = True)
 
     class Meta:
         model = ListenigParts
         fields = "__all__"
+    
+    def get_audio_length(self, obj):
+        if obj.audio:
+            try:
+                audio_file = MutagenFile(obj.audio.path)
+                if audio_file and audio_file.info:
+                    return int(audio_file.info.length)  # duration in seconds
+            except Exception:
+                return None
+        return None
     
     def to_representation(self, instance):
         data = super().to_representation(instance)
