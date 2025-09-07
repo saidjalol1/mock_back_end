@@ -27,7 +27,7 @@ class ListeningPartsSerializer(serializers.ModelSerializer):
             try:
                 audio_file = MutagenFile(obj.audio.path)
                 if audio_file and audio_file.info:
-                    return int(audio_file.info.length)  # duration in seconds
+                    return int(audio_file.info.length)
             except Exception:
                 return None
         return None

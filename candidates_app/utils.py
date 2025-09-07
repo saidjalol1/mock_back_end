@@ -2,6 +2,11 @@ from google import genai
 from decouple import config
 from datetime import datetime
 import json
+import resend
+from django.template.loader import render_to_string
+from django.utils.html import strip_tags
+
+resend.api_key = "re_dohYd8F6_HkNZ8GsqqNRRAnLqnpKQ1sDU"
 
 def mark_task_2(task_, writing_):
     current_year = datetime.now().year
@@ -114,3 +119,56 @@ def calculate_section_score(answer_sheet_json: str, candidate_json: str) -> int:
             pass
     print(score)
     return score
+
+
+
+def send_resend_email(candidate, test):
+    # Render your HTML template
+    html_content = render_to_string("emails/test_assigned.html", {
+        "candidate": candidate,
+        "test": test,
+    })
+    text_content = strip_tags(html_content)  # fallback plain text
+
+    try:
+        r = resend.Emails.send({
+            "from": "info@trucklink.uz",  # or better: verified domain sender (e.g. noreply@trucklink.uz)
+            "to": candidate.email,
+            "subject": f"You have been assigned to {test.name}",
+            "html": html_content,
+            "text": text_content,
+        })
+        return r 
+    except Exception as e:
+        print("Resend email failed:", e)
+        return None
+    
+
+
+def send_resend_test_result(candidate, context):
+    html_content = render_to_string("emails/test_result.html", context)
+    text_content = f"""
+    Hello {candidate.full_name},
+
+    Here are your test results for {candidate.test.name}:
+
+    Reading Score: {context.get('reading')}
+    Listening Score: {context.get('listening')}
+    Writing: {context.get('writing')}
+
+    Best regards,
+    The Wester Team
+    """
+
+    try:
+        response = resend.Emails.send({
+            "from": "info@trucklink.uz",  
+            "to": candidate.email,
+            "subject": f"Your Test Results - {candidate.test.name}",
+            "html": html_content,
+            "text": text_content,
+        })
+        return response
+    except Exception as e:
+        print("Resend email failed:", e)
+        return None

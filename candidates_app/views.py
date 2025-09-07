@@ -5,12 +5,12 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from .models import Candidate, Test, CandidateAnswers
 from .serializers import CandidateSerializer, CandidateAnswerSerializer
-from .utils import convert_to_band_score_reading, listening_raw_to_band, calculate_section_score
-
+from .utils import convert_to_band_score_reading, listening_raw_to_band, calculate_section_score, send_resend_email, send_resend_test_result
 from django.core.mail import send_mail
 from django.template.loader import render_to_string
 from django.utils.html import strip_tags
 from config.settings import EMAIL_HOST_USER
+
 
 class IsSuperuserOrAdmin(permissions.BasePermission):
     def has_permission(self, request, view):
@@ -38,38 +38,32 @@ class CandidateUpdateView(generics.UpdateAPIView):
 
 class AssignTestView(APIView):
     permission_classes = [IsSuperuserOrAdmin]
+
     def post(self, request, pk):
         try:
             candidate = Candidate.objects.get(pk=pk)
             test_id = request.data.get("test_id")
             test = Test.objects.get(id=test_id)
+
+            # Update candidate
             candidate.test = test
             candidate.status = "registered"
             candidate.save()
+
             if test.status != "completed":
                 test.registered_seats += 1
                 test.save()
-            subject = f"You have been assigned to {test.name}"
-            html_message = render_to_string("emails/test_assigned.html", {
-                "candidate": candidate,
-                "test": test
-            })
-            plain_message = strip_tags(html_message)
 
-            send_mail(
-                subject,
-                plain_message,
-                EMAIL_HOST_USER,  
-                [candidate.email],            
-                html_message=html_message,
-            )
+            email_send = send_resend_email(candidate, test)
 
-            
             return Response(CandidateSerializer(candidate).data, status=status.HTTP_200_OK)
+
         except Candidate.DoesNotExist:
             return Response({"error": "Candidate not found"}, status=status.HTTP_404_NOT_FOUND)
         except Test.DoesNotExist:
             return Response({"error": "Test not found"}, status=status.HTTP_404_NOT_FOUND)
+        except Exception as e:
+            return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
 
 class CanDeleteView(generics.DestroyAPIView):
@@ -238,10 +232,10 @@ class TestResultsView(APIView):
         
         writing_scores = []
 
-        if candidate.answer.writing_task_1_score:
+        if answer.writing_task_1_score:
             writing_scores.append(candidate.answer.writing_task_1_score)
 
-        if candidate.answer.writing_task_2_score:
+        if answer.writing_task_2_score:
             writing_scores.append(candidate.answer.writing_task_2_score)
 
         raw_writing = sum(writing_scores) / len(writing_scores) if writing_scores else 0
@@ -250,32 +244,11 @@ class TestResultsView(APIView):
         context = {
             "candidate": candidate,
             "test": candidate.test,
-            "reading": 8,
-            "listening": 8.5,
+            "reading": answer.reading_score,
+            "listening": answer.listening_score,
             "writing": writing
         }
 
-
-        html_content = render_to_string("emails/test_result.html", context)
-        text_content = f"""
-            Hello {candidate.full_name},
-
-            Here are your test results for {candidate.test.name}:
-
-            Reading Score: {context['reading']}
-            Listening Score: {context['listening']}
-            Writing : {context['writing']}
-
-            Best regards,
-            The Wester Team
-            """
-
-        subject = f"Your Test Results - {candidate.test.name}"
-        from_email = "noreply@wester.com"
-        to_email = [candidate.email]
-
-        email = EmailMultiAlternatives(subject, text_content, from_email, to_email)
-        email.attach_alternative(html_content, "text/html")
-        email.send()
+        send_result = send_resend_test_result(candidate, context)
 
         return Response({"message": "Grades saved successfully"}, status=status.HTTP_201_CREATED)
