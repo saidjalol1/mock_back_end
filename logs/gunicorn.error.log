@@ -1,0 +1,401 @@
+# Logs
+[2025-09-06 05:59:05 +0300] [378590] [INFO] Handling signal: term
+[2025-09-06 02:59:05 +0000] [378593] [INFO] Worker exiting (pid: 378593)
+[2025-09-06 02:59:05 +0000] [378592] [INFO] Worker exiting (pid: 378592)
+[2025-09-06 02:59:05 +0000] [378591] [INFO] Worker exiting (pid: 378591)
+[2025-09-06 05:59:07 +0300] [378590] [INFO] Shutting down: Master
+[2025-09-06 05:59:07 +0300] [391115] [INFO] Starting gunicorn 23.0.0
+[2025-09-06 05:59:07 +0300] [391115] [INFO] Listening at: http://0.0.0.0:8004 (391115)
+[2025-09-06 05:59:07 +0300] [391115] [INFO] Using worker: sync
+[2025-09-06 05:59:07 +0300] [391116] [INFO] Booting worker with pid: 391116
+[2025-09-06 05:59:07 +0300] [391117] [INFO] Booting worker with pid: 391117
+[2025-09-06 05:59:07 +0300] [391118] [INFO] Booting worker with pid: 391118
+[2025-09-06 05:59:40 +0300] [391115] [INFO] Handling signal: term
+[2025-09-06 02:59:40 +0000] [391116] [INFO] Worker exiting (pid: 391116)
+[2025-09-06 02:59:40 +0000] [391117] [INFO] Worker exiting (pid: 391117)
+[2025-09-06 02:59:40 +0000] [391118] [INFO] Worker exiting (pid: 391118)
+[2025-09-06 05:59:41 +0300] [391115] [INFO] Shutting down: Master
+[2025-09-06 05:59:47 +0300] [391143] [INFO] Starting gunicorn 23.0.0
+[2025-09-06 05:59:47 +0300] [391143] [INFO] Listening at: http://0.0.0.0:8004 (391143)
+[2025-09-06 05:59:47 +0300] [391143] [INFO] Using worker: sync
+[2025-09-06 05:59:47 +0300] [391144] [INFO] Booting worker with pid: 391144
+[2025-09-06 05:59:47 +0300] [391145] [INFO] Booting worker with pid: 391145
+[2025-09-06 05:59:47 +0300] [391146] [INFO] Booting worker with pid: 391146
+[2025-09-06 02:59:53 +0000] [391144] [INFO] Worker exiting (pid: 391144)
+[2025-09-06 02:59:53 +0000] [391146] [INFO] Worker exiting (pid: 391146)
+[2025-09-06 02:59:53 +0000] [391145] [INFO] Worker exiting (pid: 391145)
+[2025-09-06 05:59:53 +0300] [391143] [INFO] Handling signal: term
+[2025-09-06 05:59:53 +0300] [391143] [ERROR] Worker (pid:391145) was sent SIGTERM!
+[2025-09-06 05:59:53 +0300] [391143] [ERROR] Worker (pid:391146) was sent SIGTERM!
+[2025-09-06 05:59:53 +0300] [391143] [INFO] Shutting down: Master
+[2025-09-06 05:59:53 +0300] [391154] [INFO] Starting gunicorn 23.0.0
+[2025-09-06 05:59:53 +0300] [391154] [INFO] Listening at: http://0.0.0.0:8004 (391154)
+[2025-09-06 05:59:53 +0300] [391154] [INFO] Using worker: sync
+[2025-09-06 05:59:53 +0300] [391156] [INFO] Booting worker with pid: 391156
+[2025-09-06 05:59:53 +0300] [391157] [INFO] Booting worker with pid: 391157
+[2025-09-06 05:59:54 +0300] [391158] [INFO] Booting worker with pid: 391158
+[2025-09-06 06:09:19 +0300] [391154] [INFO] Handling signal: term
+[2025-09-06 03:09:19 +0000] [391157] [INFO] Worker exiting (pid: 391157)
+[2025-09-06 03:09:19 +0000] [391156] [INFO] Worker exiting (pid: 391156)
+[2025-09-06 03:09:19 +0000] [391158] [INFO] Worker exiting (pid: 391158)
+[2025-09-06 06:09:20 +0300] [391154] [INFO] Shutting down: Master
+[2025-09-06 06:09:20 +0300] [391455] [INFO] Starting gunicorn 23.0.0
+[2025-09-06 06:09:20 +0300] [391455] [INFO] Listening at: http://127.0.0.1:8004 (391455)
+[2025-09-06 06:09:20 +0300] [391455] [INFO] Using worker: sync
+[2025-09-06 06:09:20 +0300] [391456] [INFO] Booting worker with pid: 391456
+[2025-09-06 06:09:20 +0300] [391457] [INFO] Booting worker with pid: 391457
+[2025-09-06 06:09:20 +0300] [391458] [INFO] Booting worker with pid: 391458
+[2025-09-06 06:34:01 +0300] [391455] [INFO] Handling signal: term
+[2025-09-06 03:34:01 +0000] [391458] [INFO] Worker exiting (pid: 391458)
+[2025-09-06 03:34:01 +0000] [391457] [INFO] Worker exiting (pid: 391457)
+[2025-09-06 03:34:01 +0000] [391456] [INFO] Worker exiting (pid: 391456)
+[2025-09-06 06:34:03 +0300] [391455] [INFO] Shutting down: Master
+[2025-09-06 06:34:03 +0300] [391902] [INFO] Starting gunicorn 23.0.0
+[2025-09-06 06:34:03 +0300] [391902] [INFO] Listening at: http://127.0.0.1:8004 (391902)
+[2025-09-06 06:34:03 +0300] [391902] [INFO] Using worker: sync
+[2025-09-06 06:34:03 +0300] [391903] [INFO] Booting worker with pid: 391903
+[2025-09-06 06:34:03 +0300] [391904] [INFO] Booting worker with pid: 391904
+[2025-09-06 06:34:03 +0300] [391905] [INFO] Booting worker with pid: 391905
+[2025-09-06 03:36:54 +0000] [391904] [INFO] Worker exiting (pid: 391904)
+[2025-09-06 06:36:54 +0300] [391902] [INFO] Handling signal: term
+[2025-09-06 03:36:54 +0000] [391903] [INFO] Worker exiting (pid: 391903)
+[2025-09-06 03:36:54 +0000] [391905] [INFO] Worker exiting (pid: 391905)
+[2025-09-06 06:36:55 +0300] [391902] [INFO] Shutting down: Master
+[2025-09-06 06:36:55 +0300] [391956] [INFO] Starting gunicorn 23.0.0
+[2025-09-06 06:36:55 +0300] [391956] [INFO] Listening at: http://127.0.0.1:8004 (391956)
+[2025-09-06 06:36:55 +0300] [391956] [INFO] Using worker: sync
+[2025-09-06 06:36:55 +0300] [391957] [INFO] Booting worker with pid: 391957
+[2025-09-06 06:36:55 +0300] [391958] [INFO] Booting worker with pid: 391958
+[2025-09-06 06:36:55 +0300] [391959] [INFO] Booting worker with pid: 391959
+[2025-09-06 22:55:33 +0300] [391956] [ERROR] Worker (pid:391959) was sent SIGKILL! Perhaps out of memory?
+[2025-09-06 22:55:33 +0300] [391956] [INFO] Handling signal: term
+[2025-09-06 19:55:33 +0000] [391958] [INFO] Worker exiting (pid: 391958)
+[2025-09-06 19:55:33 +0000] [391957] [INFO] Worker exiting (pid: 391957)
+[2025-09-06 22:55:36 +0300] [391956] [INFO] Shutting down: Master
+[2025-09-06 22:55:42 +0300] [404023] [INFO] Starting gunicorn 23.0.0
+[2025-09-06 22:55:42 +0300] [404023] [INFO] Listening at: http://127.0.0.1:8004 (404023)
+[2025-09-06 22:55:42 +0300] [404023] [INFO] Using worker: sync
+[2025-09-06 22:55:42 +0300] [404024] [INFO] Booting worker with pid: 404024
+[2025-09-06 22:55:42 +0300] [404025] [INFO] Booting worker with pid: 404025
+[2025-09-06 22:55:42 +0300] [404026] [INFO] Booting worker with pid: 404026
+[2025-09-07 08:29:21 +0300] [404023] [CRITICAL] WORKER TIMEOUT (pid:404025)
+[2025-09-07 05:29:21 +0000] [404025] [ERROR] Error handling request /api/candidates/47/assign-test
+Traceback (most recent call last):
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/gunicorn/workers/sync.py", line 134, in handle
+    self.handle_request(listener, req, client, addr)
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/gunicorn/workers/sync.py", line 177, in handle_request
+    respiter = self.wsgi(environ, resp.start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/wsgi.py", line 124, in __call__
+    response = self.get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/base.py", line 140, in get_response
+    response = self._middleware_chain(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/corsheaders/middleware.py", line 56, in __call__
+    result = self.get_response(request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/candidates_app/views.py", line 59, in post
+    send_mail(
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/mail/__init__.py", line 92, in send_mail
+    return mail.send()
+           ^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/mail/message.py", line 307, in send
+    return self.get_connection(fail_silently).send_messages([self])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/mail/backends/smtp.py", line 128, in send_messages
+    new_conn_created = self.open()
+                       ^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/mail/backends/smtp.py", line 86, in open
+    self.connection = self.connection_class(
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/smtplib.py", line 255, in __init__
+    (code, msg) = self.connect(host, port)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/smtplib.py", line 341, in connect
+    self.sock = self._get_socket(host, port, self.timeout)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/smtplib.py", line 312, in _get_socket
+    return socket.create_connection((host, port), timeout,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 837, in create_connection
+    sock.connect(sa)
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-09-07 05:29:21 +0000] [404025] [INFO] Worker exiting (pid: 404025)
+[2025-09-07 08:29:22 +0300] [414347] [INFO] Booting worker with pid: 414347
+[2025-09-07 08:31:07 +0300] [404023] [CRITICAL] WORKER TIMEOUT (pid:414347)
+[2025-09-07 05:31:07 +0000] [414347] [ERROR] Error handling request /api/candidates/47/assign-test
+Traceback (most recent call last):
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/gunicorn/workers/sync.py", line 134, in handle
+    self.handle_request(listener, req, client, addr)
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/gunicorn/workers/sync.py", line 177, in handle_request
+    respiter = self.wsgi(environ, resp.start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/wsgi.py", line 124, in __call__
+    response = self.get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/base.py", line 140, in get_response
+    response = self._middleware_chain(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/corsheaders/middleware.py", line 56, in __call__
+    result = self.get_response(request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/candidates_app/views.py", line 59, in post
+    send_mail(
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/mail/__init__.py", line 92, in send_mail
+    return mail.send()
+           ^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/mail/message.py", line 307, in send
+    return self.get_connection(fail_silently).send_messages([self])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/mail/backends/smtp.py", line 128, in send_messages
+    new_conn_created = self.open()
+                       ^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/mail/backends/smtp.py", line 86, in open
+    self.connection = self.connection_class(
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/smtplib.py", line 255, in __init__
+    (code, msg) = self.connect(host, port)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/smtplib.py", line 341, in connect
+    self.sock = self._get_socket(host, port, self.timeout)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/smtplib.py", line 312, in _get_socket
+    return socket.create_connection((host, port), timeout,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 837, in create_connection
+    sock.connect(sa)
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-09-07 05:31:07 +0000] [414347] [INFO] Worker exiting (pid: 414347)
+[2025-09-07 08:31:07 +0300] [414417] [INFO] Booting worker with pid: 414417
+[2025-09-07 08:32:22 +0300] [404023] [CRITICAL] WORKER TIMEOUT (pid:404024)
+[2025-09-07 05:32:22 +0000] [404024] [ERROR] Error handling request /api/candidates/47/assign-test
+Traceback (most recent call last):
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/gunicorn/workers/sync.py", line 134, in handle
+    self.handle_request(listener, req, client, addr)
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/gunicorn/workers/sync.py", line 177, in handle_request
+    respiter = self.wsgi(environ, resp.start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/wsgi.py", line 124, in __call__
+    response = self.get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/base.py", line 140, in get_response
+    response = self._middleware_chain(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/corsheaders/middleware.py", line 56, in __call__
+    result = self.get_response(request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 120, in __call__
+    response = response or self.get_response(request)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/candidates_app/views.py", line 59, in post
+    send_mail(
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/mail/__init__.py", line 92, in send_mail
+    return mail.send()
+           ^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/mail/message.py", line 307, in send
+    return self.get_connection(fail_silently).send_messages([self])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/mail/backends/smtp.py", line 128, in send_messages
+    new_conn_created = self.open()
+                       ^^^^^^^^^^^
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/django/core/mail/backends/smtp.py", line 86, in open
+    self.connection = self.connection_class(
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/smtplib.py", line 255, in __init__
+    (code, msg) = self.connect(host, port)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/smtplib.py", line 341, in connect
+    self.sock = self._get_socket(host, port, self.timeout)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/smtplib.py", line 312, in _get_socket
+    return socket.create_connection((host, port), timeout,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 837, in create_connection
+    sock.connect(sa)
+  File "/var/www/mock_back_end/env/lib/python3.12/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-09-07 05:32:22 +0000] [404024] [INFO] Worker exiting (pid: 404024)
+[2025-09-07 08:32:23 +0300] [414467] [INFO] Booting worker with pid: 414467

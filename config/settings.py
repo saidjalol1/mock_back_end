@@ -23,9 +23,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-u4=4a*l92=lv9%0m9d5=t%p-u@5dc&g-h&mt6dh7g*t-du)eg#"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = ["trucklink.uz", "www.trucklink.uz"]
 
 
 # Application definition
@@ -60,17 +60,14 @@ MIDDLEWARE = [
 ]
 
 # CORS Configuration
-CORS_ALLOW_ALL_ORIGINS = False  # Set to False for more control
+CORS_ALLOW_ALL_ORIGINS = False  
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
-    "http://mock-app-sand.vercel.app"
+    "https://mock-app-sand.vercel.app"
 ]
 
-# Ensure credentials can be included
 CORS_ALLOW_CREDENTIALS = True
-
-# Add these additional settings
 CORS_EXPOSE_HEADERS = ['Content-Type', 'X-CSRFToken']
 CORS_ALLOW_METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']
 
