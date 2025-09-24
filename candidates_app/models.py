@@ -33,5 +33,5 @@ class CandidateAnswers(models.Model):
     listening_score = models.FloatField(default=0)
     writing_task_1_score = models.FloatField(default=0)
     writing_task_2_score = models.FloatField(default=0)
-    
+    speaking_score = models.FloatField(default=0)
     candidate = models.OneToOneField(Candidate, on_delete=models.CASCADE, related_name="answer")

@@ -53,6 +53,10 @@ class AssignTestView(APIView):
             if test.status != "completed":
                 test.registered_seats += 1
                 test.save()
+                candidate.test_reading = False
+                candidate.test_listening = False
+                candidate.test_writing = False
+                candidate.save()
 
             email_send = send_resend_email(candidate, test)
 
@@ -214,7 +218,7 @@ class TestResultsView(APIView):
         body = request.data  
         candidate_id = body.get("candidateId")
         grades = body.get("grades")
-
+        print(candidate_id)
         candidate = Candidate.objects.get(id = candidate_id)
         
         asnwer = None
@@ -230,6 +234,16 @@ class TestResultsView(APIView):
             answer.writing_task_2_score = grades.get("task2Score", 0)
             answer.save()
         
+        try:
+            answer = candidate.answer
+            answer.speaking_score = body.get("speaking_score",0)
+            answer.save()
+        except:
+            answer = CandidateAnswers.objects.create(candidate = candidate).save()
+            answer.speaking_score = body.get("speaking_score", 0)
+            answer.save()
+
+
         writing_scores = []
 
         if answer.writing_task_1_score:
@@ -246,7 +260,8 @@ class TestResultsView(APIView):
             "test": candidate.test,
             "reading": answer.reading_score,
             "listening": answer.listening_score,
-            "writing": writing
+            "writing": writing,
+            "speaking": answer.speaking_score
         }
 
         send_result = send_resend_test_result(candidate, context)
