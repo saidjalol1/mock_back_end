@@ -7,10 +7,13 @@ from .models import (
     Reading, 
     Listening, 
     Writing, 
+    Speaking,
     
     ReadingPassage,
     ListenigParts,
-    WritingTasks
+    WritingTasks,
+    SpeakingPart,
+    SpeakingQuestion
 )
 
 
@@ -164,12 +167,53 @@ class WritingSerializer(serializers.ModelSerializer):
     class Meta:
         model = Writing
         fields = "__all__"
+
+
+class SpeakingQuestionSerializer(serializers.ModelSerializer):
+    question_audio = serializers.FileField(required=False, allow_null=True)
+    
+    class Meta:
+        model = SpeakingQuestion
+        fields = "__all__"
+    
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        if instance.question_audio:
+            data["question_audio"] = instance.question_audio.url
+        return data
+
+    def update(self, instance, validated_data):
+        new_audio = validated_data.get("question_audio", None)
+        if new_audio and instance.question_audio and instance.question_audio != new_audio:
+            old_path = instance.question_audio.path
+            if os.path.isfile(old_path):
+                os.remove(old_path)
+
+        return super().update(instance, validated_data)
+
+
+class SpeakingPartSerializer(serializers.ModelSerializer):
+    questions = SpeakingQuestionSerializer(read_only=True, many=True)
+    
+    class Meta:
+        model = SpeakingPart
+        fields = "__all__"
+
+
+class SpeakingSerializer(serializers.ModelSerializer):
+    parts = SpeakingPartSerializer(read_only=True, many=True)
+    test = serializers.PrimaryKeyRelatedField(read_only=True)
+    
+    class Meta:
+        model = Speaking
+        fields = "__all__"
      
         
 class TestSerializer(serializers.ModelSerializer):
     reading = ReadingSerializer(read_only=True)
     listening = ListeningSerializer(read_only=True)
     writing = WritingSerializer(read_only=True)
+    speaking = SpeakingSerializer(read_only=True)
     
     class Meta:
         model = Test

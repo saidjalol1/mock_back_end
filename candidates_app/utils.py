@@ -6,7 +6,7 @@ import resend
 from django.template.loader import render_to_string
 from django.utils.html import strip_tags
 
-resend.api_key = "re_dohYd8F6_HkNZ8GsqqNRRAnLqnpKQ1sDU"
+resend.api_key = config("RESEND_API_KEY", default="")
 
 def mark_task_2(task_, writing_):
     current_year = datetime.now().year
@@ -91,33 +91,97 @@ def calculate_section_score(answer_sheet_json: str, candidate_json: str) -> int:
     if not answer_sheet_json:
         return score
 
-    correct_answers = json.loads(answer_sheet_json)
-    candidate_answers = json.loads(candidate_json or "{}")
+    try:
+        correct_answers = json.loads(answer_sheet_json) if isinstance(answer_sheet_json, str) else answer_sheet_json
+    except (json.JSONDecodeError, TypeError):
+        return score
+
+    try:
+        candidate_answers = json.loads(candidate_json or "{}") if isinstance(candidate_json, str) else (candidate_json or {})
+    except (json.JSONDecodeError, TypeError):
+        candidate_answers = {}
+
+    def normalize(val):
+        """Normalize an answer value for comparison."""
+        return str(val).strip().lower()
+
+    def answers_match(candidate_val, correct_val):
+        """
+        Check if candidate answer matches correct answer.
+        Handles:
+        - Case insensitive: TRUE == true == True
+        - Multiple accepted answers separated by comma: "A, B" means A or B is correct
+        - Slash-separated answers: "A/B" means both A and B must be given (any order)
+        """
+        cand = normalize(candidate_val)
+        correct_str = normalize(correct_val)
+
+        # Multiple accepted options separated by comma (either is correct)
+        correct_opts = [c.strip() for c in correct_str.split(",")]
+
+        # Check if candidate answer matches any accepted option
+        for opt in correct_opts:
+            # Slash means both parts required (e.g. "answer1/answer2")
+            if "/" in opt:
+                parts = [p.strip() for p in opt.split("/")]
+                # Candidate may also use slash
+                cand_parts = [p.strip() for p in cand.split("/")]
+                if sorted(parts) == sorted(cand_parts):
+                    return True
+            else:
+                if cand == opt:
+                    return True
+
+        return False
+
+    def get_candidate_answer(q_num, candidate_answers):
+        """
+        Resolve candidate answer for question number q_num.
+        Handles:
+        - Direct key match: {"5": "A"}
+        - Range keys: {"26-27": ["A", "B"]} → q26="A", q27="B"
+        - Slash-pair keys: {"26/27": "A/B"}
+        """
+        q_str = str(q_num)
+
+        # Direct match
+        if q_str in candidate_answers:
+            return candidate_answers[q_str]
+
+        # Range key: "26-27"
+        for key, val in candidate_answers.items():
+            if "-" in key:
+                try:
+                    start, end = map(int, key.split("-"))
+                    if start <= int(q_num) <= end:
+                        idx = int(q_num) - start
+                        if isinstance(val, list) and idx < len(val):
+                            return val[idx]
+                        elif isinstance(val, str):
+                            # e.g. "A/B" stored as string for range
+                            parts = [p.strip() for p in val.split("/")]
+                            if idx < len(parts):
+                                return parts[idx]
+                except (ValueError, TypeError):
+                    pass
+
+        return None
 
     for q, correct in correct_answers.items():
         try:
-            candidate_ = None
-            if q in candidate_answers:
-                candidate_ = candidate_answers[q]
-            else:
-                for group_q, group_ans in candidate_answers.items():
-                    if "-" in group_q:
-                        start, end = map(int, group_q.split("-"))
-                        if int(q) in range(start, end + 1):
-                            idx = int(q) - start
-                            if isinstance(group_ans, list) and idx < len(group_ans):
-                                candidate_ = group_ans[idx]
-                                
-            if candidate_ is not None:
-                correct_opts = [c.strip().lower() for c in str(correct).split(",")]
-                cand_value = str(candidate_).strip().lower()
+            # Skip empty correct answers
+            if not correct or str(correct).strip() == "":
+                continue
 
-                if cand_value in correct_opts:
+            candidate_val = get_candidate_answer(q, candidate_answers)
+
+            if candidate_val is not None and str(candidate_val).strip() != "":
+                if answers_match(candidate_val, correct):
                     score += 1
 
         except Exception:
             pass
-    print(score)
+
     return score
 
 
@@ -172,3 +236,34 @@ def send_resend_test_result(candidate, context):
     except Exception as e:
         print("Resend email failed:", e)
         return None
+
+
+def send_section_result_email(candidate, answers):
+    """Send auto-graded reading/listening results immediately after submission."""
+    html_content = render_to_string("emails/section_result.html", {
+        "candidate": candidate,
+        "test": candidate.test,
+        "reading_score": answers.reading_score,
+        "listening_score": answers.listening_score,
+    })
+    text_content = f"""
+Hello {candidate.full_name},
+
+Your section results for {candidate.test.name}:
+
+Reading Band: {answers.reading_score}
+Listening Band: {answers.listening_score}
+
+Best regards,
+The Wester Team
+"""
+    try:
+        resend.Emails.send({
+            "from": "info@trucklink.uz",
+            "to": candidate.email,
+            "subject": f"Your Section Results — {candidate.test.name}",
+            "html": html_content,
+            "text": text_content,
+        })
+    except Exception as e:
+        print("Section result email failed:", e)

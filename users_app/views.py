@@ -1,22 +1,12 @@
-from rest_framework import generics, permissions, viewsets,status
+from rest_framework import generics, permissions, viewsets, status
 from rest_framework_simplejwt.views import TokenObtainPairView
-from .serializers import RegisterSerializer, EmailTokenObtainPairSerializer,  UserSerializer
+from .serializers import RegisterSerializer, EmailTokenObtainPairSerializer, UserSerializer
 from django.contrib.auth import get_user_model
 from rest_framework.response import Response
-from django.contrib.auth.hashers import make_password
+from common.permissions import IsSuperuserOrAdmin, IsSuperuser
 
 User = get_user_model()
 
-class IsSuperuserOrAdmin(permissions.BasePermission):
-    def has_permission(self, request, view):
-        print(request.user.email)
-        print(request.user.is_superuser)
-        print(request.user.is_staff)
-        return bool(request.user and (request.user.is_superuser or request.user.is_staff))
-
-class IsSuperuser(permissions.BasePermission):
-    def has_permission(self, request, view):
-        return bool(request.user and (request.user.is_superuser))
 
 class EmailTokenObtainPairView(TokenObtainPairView):
     serializer_class = EmailTokenObtainPairSerializer
@@ -44,10 +34,10 @@ class UpdatePasswordView(generics.UpdateAPIView):
         if not new_password:
             return Response({"error": "Password is required"}, status=status.HTTP_400_BAD_REQUEST)
 
-        user.password = make_password(new_password)
-        user.save()
+        user.set_password(new_password)
+        user.save(update_fields=["password"])
         return Response({"message": "Password updated successfully"})
-    
+
 
 class UserUpdateView(generics.UpdateAPIView):
     queryset = User.objects.all()
@@ -57,7 +47,7 @@ class UserUpdateView(generics.UpdateAPIView):
 
 
 class UserDeleteView(generics.DestroyAPIView):
-    queryset = User.objects.all()
+    queryset = User.objects.only("id")
     serializer_class = RegisterSerializer
     permission_classes = [IsSuperuser]
     lookup_field = "pk"
@@ -71,7 +61,6 @@ class CurrentUserView(generics.RetrieveAPIView):
         return Response({
             "id": user.id,
             "email": user.email,
-            "is_staff":user.is_staff,
-            "is_superuser":user.is_superuser,
+            "is_staff": user.is_staff,
+            "is_superuser": user.is_superuser,
         })
-        

@@ -18,6 +18,16 @@ from .views import (
     WritingUpdateView,
     WritingTaskUpdate,
     
+    # speaking controllers
+    SpeakingUpdateView,
+    SpeakingPartUpdateView,
+    SpeakingPartCreateView,
+    SpeakingPartDeleteView,
+    SpeakingQuestionCreateView,
+    SpeakingQuestionUpdateView,
+    SpeakingQuestionDeleteView,
+    AddSpeakingToTestView,
+    
     EditorJSImageUploadView
     )
 
@@ -40,6 +50,16 @@ urlpatterns = [
     # writing routes
     path("writing/update-writing/<int:pk>/", WritingUpdateView.as_view(), name="writing-update"), 
     path("writing/task-update/<int:pk>/", WritingTaskUpdate.as_view(), name="task-update"),
+    
+    # speaking routes
+    path("speaking/update-speaking/<int:pk>/", SpeakingUpdateView.as_view(), name="speaking-update"),
+    path("speaking/part-update/<int:pk>/", SpeakingPartUpdateView.as_view(), name="speaking-part-update"),
+    path("speaking/part-create/", SpeakingPartCreateView.as_view(), name="speaking-part-create"),
+    path("speaking/part-delete/<int:pk>/", SpeakingPartDeleteView.as_view(), name="speaking-part-delete"),
+    path("speaking/question-create/", SpeakingQuestionCreateView.as_view(), name="speaking-question-create"),
+    path("speaking/question-update/<int:pk>/", SpeakingQuestionUpdateView.as_view(), name="speaking-question-update"),
+    path("speaking/question-delete/<int:pk>/", SpeakingQuestionDeleteView.as_view(), name="speaking-question-delete"),
+    path("speaking/add-to-test/<int:pk>/", AddSpeakingToTestView.as_view(), name="add-speaking-to-test"),
     
     path('uploadFile/', EditorJSImageUploadView.as_view(), name='editorjs-upload'),
     
