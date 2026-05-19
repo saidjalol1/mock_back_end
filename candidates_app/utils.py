@@ -101,49 +101,60 @@ def calculate_section_score(answer_sheet_json: str, candidate_json: str) -> int:
     except (json.JSONDecodeError, TypeError):
         candidate_answers = {}
 
-    def normalize(val):
-        """Normalize an answer value for comparison."""
-        return str(val).strip().lower()
+    def normalize_str(s):
+        return str(s).strip().lower()
+
+    def parse_to_list(val):
+        """Return a list of normalized tokens from a value which may be string or list."""
+        if val is None:
+            return []
+        if isinstance(val, (list, tuple)):
+            return [normalize_str(v) for v in val if v is not None and str(v).strip() != ""]
+        s = str(val).strip()
+        if s == "":
+            return []
+        # Allow comma or slash separated inputs from legacy formats
+        if "," in s:
+            return [normalize_str(p) for p in s.split(",") if p.strip() != ""]
+        if "/" in s:
+            return [normalize_str(p) for p in s.split("/") if p.strip() != ""]
+        return [normalize_str(s)]
 
     def answers_match(candidate_val, correct_val):
-        """
-        Check if candidate answer matches correct answer.
-        Handles:
-        - Case insensitive: TRUE == true == True
-        - Multiple accepted answers separated by comma: "A, B" means A or B is correct
-        - Slash-separated answers: "A/B" means both A and B must be given (any order)
-        """
-        cand = normalize(candidate_val)
-        correct_str = normalize(correct_val)
+        """Robust matching for single, OR and AND (slash) correct formats.
 
-        # Multiple accepted options separated by comma (either is correct)
-        correct_opts = [c.strip() for c in correct_str.split(",")]
+        - Comma in the correct value means multiple accepted options (OR).
+        - Slash in an accepted option means both parts required (AND).
+        - Candidate answers may be strings or lists; lists are treated as exact selections
+          (order-insensitive) when matching AND, and as single-selection when matching OR.
+        """
+        cand_list = parse_to_list(candidate_val)
+        # If correct_val is a list, treat as OR alternatives
+        if isinstance(correct_val, (list, tuple)):
+            correct_opts = [normalize_str(x) for x in correct_val]
+        else:
+            correct_opts = [c.strip() for c in str(correct_val).split(",") if c.strip() != ""]
 
-        # Check if candidate answer matches any accepted option
         for opt in correct_opts:
-            # Slash means both parts required (e.g. "answer1/answer2")
+            opt = opt.strip()
+            if opt == "":
+                continue
+
+            # AND case: both parts required
             if "/" in opt:
-                parts = [p.strip() for p in opt.split("/")]
-                # Candidate may also use slash
-                cand_parts = [p.strip() for p in cand.split("/")]
-                if sorted(parts) == sorted(cand_parts):
+                required = set([normalize_str(p) for p in opt.split("/") if p.strip() != ""]) 
+                cand_set = set(cand_list)
+                if cand_set == required:
                     return True
             else:
-                if cand == opt:
+                # OR case: candidate must match exactly a single accepted option
+                if len(cand_list) == 1 and normalize_str(cand_list[0]) == normalize_str(opt):
                     return True
 
         return False
 
     def get_candidate_answer(q_num, candidate_answers):
-        """
-        Resolve candidate answer for question number q_num.
-        Handles:
-        - Direct key match: {"5": "A"}
-        - Range keys: {"26-27": ["A", "B"]} → q26="A", q27="B"
-        - Slash-pair keys: {"26/27": "A/B"}
-        """
         q_str = str(q_num)
-
         # Direct match
         if q_str in candidate_answers:
             return candidate_answers[q_str]
@@ -158,10 +169,15 @@ def calculate_section_score(answer_sheet_json: str, candidate_json: str) -> int:
                         if isinstance(val, list) and idx < len(val):
                             return val[idx]
                         elif isinstance(val, str):
-                            # e.g. "A/B" stored as string for range
-                            parts = [p.strip() for p in val.split("/")]
-                            if idx < len(parts):
-                                return parts[idx]
+                            # e.g. "A/B" or comma-separated stored as string for range
+                            if "/" in val:
+                                parts = [p.strip() for p in val.split("/")]
+                                if idx < len(parts):
+                                    return parts[idx]
+                            if "," in val:
+                                parts = [p.strip() for p in val.split(",")]
+                                if idx < len(parts):
+                                    return parts[idx]
                 except (ValueError, TypeError):
                     pass
 
@@ -170,17 +186,21 @@ def calculate_section_score(answer_sheet_json: str, candidate_json: str) -> int:
     for q, correct in correct_answers.items():
         try:
             # Skip empty correct answers
-            if not correct or str(correct).strip() == "":
+            if correct is None or (isinstance(correct, str) and correct.strip() == ""):
                 continue
 
             candidate_val = get_candidate_answer(q, candidate_answers)
 
-            if candidate_val is not None and str(candidate_val).strip() != "":
-                if answers_match(candidate_val, correct):
-                    score += 1
+            # If no candidate provided, skip
+            if candidate_val is None:
+                continue
+
+            if answers_match(candidate_val, correct):
+                score += 1
 
         except Exception:
-            pass
+            # Don't let a single problematic question break scoring
+            continue
 
     return score
 
